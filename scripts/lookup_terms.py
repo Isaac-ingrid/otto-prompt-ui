@@ -20,18 +20,29 @@ DEFAULT_LEXICON_PATH = (
 )
 
 FENCED_CODE_RE = re.compile(r"```[\s\S]*?```")
+UNCLOSED_FENCE_RE = re.compile(r"```[\s\S]*$")
+PLACEHOLDER_RE = re.compile(r"\[(?:CODE_BLOCK|REDACTED_SECRET|REDACTED_PATH)\]")
+
 SECRET_REDACT_PATTERNS = (
-    re.compile(r"\b(?:sk|glpat|xox[baprs])-[A-Za-z0-9_-]{16,}\b"),
-    re.compile(r"\b(?:gh[pousr]|npm)_[A-Za-z0-9]{20,}\b"),
-    re.compile(r"\bAIza[0-9A-Za-z_-]{20,}\b"),
-    re.compile(r"\bBearer\s+[A-Za-z0-9._~+/-]+=*", re.IGNORECASE),
+    re.compile(r"(?<![A-Za-z0-9_])(?:sk|glpat|xox[baprs])-[A-Za-z0-9_-]{16,}(?![A-Za-z0-9_])"),
+    re.compile(r"(?<![A-Za-z0-9_])(?:gh[pousr]|npm)_[A-Za-z0-9]{20,}(?![A-Za-z0-9_])"),
+    re.compile(r"(?<![A-Za-z0-9_])AIza[0-9A-Za-z_-]{20,}(?![A-Za-z0-9_])"),
+    re.compile(r"(?<![A-Za-z0-9_])Bearer\s+[A-Za-z0-9._~+/-]+=*(?![A-Za-z0-9_])", re.IGNORECASE),
     re.compile(
-        r"(?i)\b(?:api[_-]?key|token|secret|password)\s*[:=]\s*['\"]?[A-Za-z0-9_./+=:@-]{8,}['\"]?"
+        r"(?i)(?<![A-Za-z0-9_])(?:api[_-]?key|token|secret|password)\s*[:=]\s*"
+        r"['\"]?[A-Za-z0-9_./+=:@-]{8,}['\"]?(?![A-Za-z0-9_])"
     ),
 )
+
+_PATH_BODY = r"[^\s'\"`\u4e00-\u9fff，。！？；：、（）【】《》「」『』,;:()\[\]{}]"
 PATH_REDACT_PATTERNS = (
-    re.compile(r"[A-Za-z]:[\\/][^\s'\"`]+"),
-    re.compile(r"(?<![A-Za-z0-9])/(?:Users|home|root|var|etc|opt)/[^\s'\"`]+"),
+    re.compile(
+        rf"(?<![A-Za-z0-9_])[A-Za-z]:(?:\\|/(?!/)){_PATH_BODY}+"
+        rf"(?:[ ][A-Za-z0-9._-]+[\\/]{_PATH_BODY}*)*"
+    ),
+    re.compile(
+        rf"(?<![A-Za-z0-9_])/(?:Users|home|root|var|etc|opt)/{_PATH_BODY}+"
+    ),
 )
 
 EN_WORD_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -53,12 +64,23 @@ EN_STOP = {
     "css",
     "html",
 }
-ZH_STOP_CHARS = set("的了是在有和与及把被让给做个一下一点那种怎么什么比较页面界面前端效果")
+ZH_PARTICLES = set("的了是在有和与及把被让给个那种")
+ZH_FILLER_RE = re.compile(r"(?:怎么|什么|一下|一点|比较|那个|这个|那种|这种)")
+VALID_MODES = ("all", "terms", "anti-slop")
+VALID_CATEGORIES = (
+    "",
+    "layout",
+    "overlay_component",
+    "interaction_state",
+    "motion",
+    "typography_a11y",
+)
 
 
 def sanitize_query(raw: str) -> str:
     """剥离围栏代码块、疑似密钥与本机路径，防止隐私字段进入检索回显。"""
     cleaned = FENCED_CODE_RE.sub(" [CODE_BLOCK] ", raw)
+    cleaned = UNCLOSED_FENCE_RE.sub(" [CODE_BLOCK] ", cleaned)
     for pattern in SECRET_REDACT_PATTERNS:
         cleaned = pattern.sub("[REDACTED_SECRET]", cleaned)
     for pattern in PATH_REDACT_PATTERNS:
@@ -67,25 +89,67 @@ def sanitize_query(raw: str) -> str:
 
 
 def _extract_tokens(text: str) -> tuple[set[str], set[str]]:
-    lowered = text.lower()
-    en_tokens = {
-        tok for tok in EN_WORD_RE.findall(lowered) if len(tok) >= 2 and tok not in EN_STOP
-    }
+    cleaned_text = PLACEHOLDER_RE.sub(" ", text)
+    lowered = cleaned_text.lower()
+    en_tokens: set[str] = set()
+    for tok in EN_WORD_RE.findall(lowered):
+        if len(tok) >= 2 and tok not in EN_STOP:
+            en_tokens.add(tok)
+        if "-" in tok:
+            for part in tok.split("-"):
+                if len(part) >= 2 and part not in EN_STOP:
+                    en_tokens.add(part)
+
     cjk_bigrams: set[str] = set()
     for chunk in CJK_RUN_RE.findall(lowered):
-        filtered = "".join(ch for ch in chunk if ch not in ZH_STOP_CHARS)
-        source = filtered if len(filtered) >= 2 else chunk
-        if len(source) == 1:
-            cjk_bigrams.add(source)
+        if len(chunk) == 1:
+            if chunk not in ZH_PARTICLES:
+                cjk_bigrams.add(chunk)
         else:
-            for idx in range(len(source) - 1):
-                cjk_bigrams.add(source[idx : idx + 2])
+            for idx in range(len(chunk) - 1):
+                bg = chunk[idx : idx + 2]
+                if not (bg[0] in ZH_PARTICLES and bg[1] in ZH_PARTICLES):
+                    cjk_bigrams.add(bg)
+
+        stripped = ZH_FILLER_RE.sub("", chunk)
+        stripped = "".join(ch for ch in stripped if ch not in ZH_PARTICLES)
+        if len(stripped) >= 2:
+            for idx in range(len(stripped) - 1):
+                cjk_bigrams.add(stripped[idx : idx + 2])
     return en_tokens, cjk_bigrams
 
 
 def load_lexicon(lexicon_path: Path | None = None) -> dict[str, Any]:
     path = lexicon_path or DEFAULT_LEXICON_PATH
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict) or not isinstance(data.get("terms", []), list) or not isinstance(
+        data.get("anti_slop", []), list
+    ):
+        raise ValueError(f"词表文件格式非法（需包含 terms 与 anti_slop 列表）：{path}")
+    return data
+
+
+def _ascii_bounded_contains(needle: str, haystack: str) -> bool:
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(needle)}(?![a-z0-9])", haystack))
+
+
+def _matches_field(query_lower: str, field_lower: str, *, min_cjk_len: int = 2) -> bool:
+    if not query_lower or not field_lower:
+        return False
+    if field_lower.isascii() and len(field_lower) < 4:
+        if _ascii_bounded_contains(field_lower, query_lower):
+            return True
+    elif field_lower in query_lower:
+        return True
+
+    if query_lower.isascii():
+        if len(query_lower) >= 4 and query_lower in field_lower:
+            return True
+        if len(query_lower) >= 2 and _ascii_bounded_contains(query_lower, field_lower):
+            return True
+        return False
+
+    return len(query_lower) >= min_cjk_len and query_lower in field_lower
 
 
 def _score_text_fields(
@@ -103,13 +167,15 @@ def _score_text_fields(
         fl = field.lower()
         if not fl:
             continue
-        if fl in query_lower or (len(query_lower) >= 2 and query_lower in fl):
+        if _matches_field(query_lower, fl, min_cjk_len=2):
             score += 12
             reasons.append(f"核心词匹配:{field}")
 
     for phrase in phrase_list:
         pl = phrase.lower()
-        if pl in query_lower or (len(query_lower) >= 3 and query_lower in pl):
+        if not pl:
+            continue
+        if _matches_field(query_lower, pl, min_cjk_len=3):
             score += 10
             reasons.append(f"口语/症状匹配:{phrase}")
 
@@ -141,9 +207,17 @@ def search_lexicon(
     top_k: int = 3,
     lexicon_path: Path | None = None,
 ) -> dict[str, Any]:
+    if mode not in VALID_MODES:
+        raise ValueError(f"不支持的 mode：{mode}")
+    if category not in VALID_CATEGORIES:
+        raise ValueError(f"不支持的 category：{category}")
+    if top_k < 1:
+        raise ValueError(f"top_k 必须 >= 1，收到：{top_k}")
+
     sanitized = sanitize_query(raw_query)
-    q_lower = sanitized.lower()
-    q_en, q_bi = _extract_tokens(sanitized)
+    search_text = re.sub(r"\s+", " ", PLACEHOLDER_RE.sub(" ", sanitized)).strip()
+    q_lower = search_text.lower()
+    q_en, q_bi = _extract_tokens(search_text)
     data = load_lexicon(lexicon_path)
 
     term_matches: list[dict[str, Any]] = []
@@ -171,10 +245,10 @@ def search_lexicon(
                         "item": item,
                     }
                 )
-        term_matches.sort(key=lambda entry: (-entry["score"], entry["item"]["id"]))
+        term_matches.sort(key=lambda entry: (-entry["score"], entry["item"].get("id", "")))
 
     slop_matches: list[dict[str, Any]] = []
-    if mode in {"all", "anti-slop"}:
+    if mode in {"all", "anti-slop"} and not category:
         for item in data.get("anti_slop", []):
             score, reasons = _score_text_fields(
                 q_lower,
@@ -182,6 +256,7 @@ def search_lexicon(
                 q_bi,
                 [
                     item.get("id", ""),
+                    item.get("code", ""),
                     item.get("name_zh", ""),
                     item.get("name_en", ""),
                     item.get("directive_verb", ""),
@@ -197,16 +272,15 @@ def search_lexicon(
                         "item": item,
                     }
                 )
-        slop_matches.sort(key=lambda entry: (-entry["score"], entry["item"]["id"]))
+        slop_matches.sort(key=lambda entry: (-entry["score"], entry["item"].get("id", "")))
 
-    limit = max(1, top_k)
     return {
         "sanitized_query": sanitized,
         "mode": mode,
         "category": category or None,
-        "top_k": limit,
-        "terms": term_matches[:limit],
-        "anti_slop": slop_matches[:limit],
+        "top_k": top_k,
+        "terms": term_matches[:top_k],
+        "anti_slop": slop_matches[:top_k],
     }
 
 
@@ -224,23 +298,35 @@ def _format_human(result: dict[str, Any]) -> str:
         for idx, match in enumerate(terms, start=1):
             item = match["item"]
             lines.append(
-                f"{idx}. {item['term_zh']} / {item['term_en']} "
-                f"(category={item['category']}, score={match['score']})"
+                f"{idx}. {item.get('term_zh', '')} / {item.get('term_en', '')} "
+                f"(category={item.get('category', '')}, score={match['score']})"
             )
-            lines.append(f"   - 白话解释：{item['plain_explain']}")
-            lines.append(f"   - 提示词片段：{item['prompt_snippet']}")
-            lines.append(f"   - 误用边界：{item['boundary']}")
+            lines.append(f"   - 白话解释：{item.get('plain_explain', '')}")
+            lines.append(f"   - 提示词片段：{item.get('prompt_snippet', '')}")
+            lines.append(f"   - 误用边界：{item.get('boundary', '')}")
 
     if slops:
         lines.append("\n[匹配去模板感（Anti-Slop）修正指令]")
         for idx, match in enumerate(slops, start=1):
             item = match["item"]
+            code_prefix = f"[{item['code']}] " if item.get("code") else ""
             lines.append(
-                f"{idx}. {item['name_zh']} [{item['directive_verb']}] (score={match['score']})"
+                f"{idx}. {code_prefix}{item.get('name_zh', '')} "
+                f"[{item.get('directive_verb', '')}] (score={match['score']})"
             )
-            lines.append(f"   - 修正条款：{item['prompt_fix']}")
+            lines.append(f"   - 修正条款：{item.get('prompt_fix', '')}")
 
     return "\n".join(lines)
+
+
+def _positive_int(raw: str) -> int:
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"必须为正整数：{raw}") from exc
+    if value < 1:
+        raise argparse.ArgumentTypeError("--top 必须为 >= 1 的正整数")
+    return value
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -251,48 +337,55 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--query", dest="query_flag", default="", help="显式传入查询文本")
     parser.add_argument(
         "--mode",
-        choices=("all", "terms", "anti-slop"),
+        choices=VALID_MODES,
         default="all",
         help="检索范围：全部 / 仅术语 / 仅去模板感指令",
     )
     parser.add_argument(
         "--category",
-        choices=(
-            "",
-            "layout",
-            "overlay_component",
-            "interaction_state",
-            "motion",
-            "typography_a11y",
-        ),
+        choices=VALID_CATEGORIES,
         default="",
-        help="按术语分类过滤",
+        help="按术语分类过滤（仅对术语生效；传入后跳过 anti-slop）",
     )
     parser.add_argument(
         "--top",
-        type=int,
+        type=_positive_int,
         default=3,
-        help="每类最多返回条数（默认 3，契合克制注入上限）",
+        help="每类最多返回条数（默认 3，必须 >= 1，契合克制注入上限）",
     )
     parser.add_argument("--json", action="store_true", help="输出 JSON 结构")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.query.strip() and args.query_flag.strip():
+        parser.error("位置参数 query 与 --query 不可同时传入")
+    if args.mode == "anti-slop" and args.category:
+        parser.error("--category 仅适用于 terms 或 all 模式，不可与 --mode anti-slop 同时使用")
     raw_query = (args.query_flag or args.query).strip()
     if not raw_query:
         parser.error("请提供查询文本，例如：lookup_terms.py \"左边列表右边详情\"")
 
-    result = search_lexicon(
-        raw_query,
-        mode=args.mode,
-        category=args.category,
-        top_k=args.top,
-    )
+    try:
+        result = search_lexicon(
+            raw_query,
+            mode=args.mode,
+            category=args.category,
+            top_k=args.top,
+        )
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        msg = f"词表加载或检索失败：{exc}"
+        if args.json:
+            print(json.dumps({"error": msg}, ensure_ascii=False, indent=2))
+        else:
+            print(f"错误：{msg}", file=sys.stderr)
+        return 2
+
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

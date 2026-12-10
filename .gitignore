@@ -1,8 +1,26 @@
+# OS & editor files
 .DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets & local environment
+.env
+.env.*
+
+# Python environments & caches
 .venv/
+venv/
 __pycache__/
-.pytest_cache/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Build & skill workspaces
 *.skill
 dist/
 skill-workspaces/

@@ -51,7 +51,40 @@ class TestPromptUiCliIntegration(unittest.TestCase):
         self.assertIn("Tabular Figures", human_proc.stdout)
         self.assertIn("tabular-nums", human_proc.stdout)
 
-    def test_lint_cli_file_input_and_exit_codes(self) -> None:
+    def test_scripts_work_from_external_cwd(self) -> None:
+        lookup_script = SKILL_ROOT / "scripts" / "lookup_terms.py"
+        lint_script = SKILL_ROOT / "scripts" / "lint_ui_prompt.py"
+        with tempfile.TemporaryDirectory() as external_cwd:
+            lookup_proc = subprocess.run(
+                [sys.executable, str(lookup_script), "左边列表右边详情", "--json"],
+                cwd=external_cwd,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertTrue(json.loads(lookup_proc.stdout)["terms"])
+
+            lint_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(lint_script),
+                    "--text",
+                    "仅针对头部操作栏微调，保持既有路由和接口原样不变。",
+                    "--scope",
+                    "patch",
+                    "--strict",
+                    "--json",
+                ],
+                cwd=external_cwd,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+            )
+            self.assertTrue(json.loads(lint_proc.stdout)["passed"])
+
+    def test_lint_cli_file_input_exit_codes_and_file_errors(self) -> None:
         script = SKILL_ROOT / "scripts" / "lint_ui_prompt.py"
         valid_component_prompt = (
             "实现删除确认模态框：使用原生 <dialog> 容器，"
@@ -84,6 +117,33 @@ class TestPromptUiCliIntegration(unittest.TestCase):
             report = json.loads(ok_proc.stdout)
             self.assertTrue(report["passed"])
             self.assertEqual(report["unrequested_stacks"], [])
+
+            # 缺失文件：--json 返回可解析错误 JSON 且退出码为 2（无原始 traceback）
+            missing_file = Path(tmpdir) / "does_not_exist.md"
+            miss_proc = subprocess.run(
+                [sys.executable, str(script), "--file", str(missing_file), "--json"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertEqual(miss_proc.returncode, 2)
+            self.assertNotIn("Traceback", miss_proc.stderr)
+            self.assertIn("error", json.loads(miss_proc.stdout))
+
+            # 非 UTF-8 (GBK) 文件：优雅报错退出码 2（无原始 traceback）
+            gbk_file = Path(tmpdir) / "gbk_prompt.md"
+            gbk_file.write_bytes("仅针对顶部操作栏执行修改，保持既有路由原样不变。".encode("gbk"))
+            gbk_proc = subprocess.run(
+                [sys.executable, str(script), "--file", str(gbk_file)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertEqual(gbk_proc.returncode, 2)
+            self.assertNotIn("Traceback", gbk_proc.stderr)
+            self.assertIn("无法读取提示词文件", gbk_proc.stderr)
 
 
 if __name__ == "__main__":

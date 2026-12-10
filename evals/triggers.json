@@ -5,7 +5,7 @@
       "id": "pos-01",
       "category": "mode-a-page",
       "should_trigger": true,
-      "query": "我想让编码 AI 帮我做一个左边选工单、右边直接处理详情不用跳页的后台，手机上也能用，帮我把这句话改写成专业严谨的前端提示词。"
+      "query": "我想让编码 AI 帮我做一个左边选客服工单、右边直接处理详情不用跳页的后台，手机上也能切过去看，帮我把这句话改写成专业严谨的前端提示词。"
     },
     {
       "id": "pos-02",
@@ -15,9 +15,9 @@
     },
     {
       "id": "pos-03",
-      "category": "mode-a-mobile",
+      "category": "mode-c-antislop-mobile-patch",
       "should_trigger": true,
-      "query": "怎么写前端 prompt 才能让 AI 做出来的手机网页底部按钮不被浏览器工具栏和全面屏小横条挡住，而且加载的时候别白屏乱跳？"
+      "query": "AI 刚画出来的手机端设置页到处都是毛玻璃、发光边框和弹跳动画，看着太塑料了。帮我拟一段给 AI 的返修指令把视觉收干净，顺便别让底部按钮被全面屏小横条挡住，也别改坏原有表单提交。"
     },
     {
       "id": "pos-04",
@@ -33,15 +33,15 @@
     },
     {
       "id": "pos-06",
-      "category": "mode-b-component-distinction",
+      "category": "mode-b-component-distinction-implicit",
       "should_trigger": true,
-      "query": "鼠标放图标上出文字说明，和点一下按钮旁边弹出带筛选开关的小气泡框，在写 UI 提示词时应该怎么区分描述？"
+      "query": "鼠标放图标上出文字说明，和点一下按钮旁边弹出带筛选开关的小气泡框，这两种交互在专业上怎么区分描述才不会让 AI 写混？"
     },
     {
       "id": "pos-07",
-      "category": "mode-c-antislop-landing",
+      "category": "mode-c-antislop-landing-implicit",
       "should_trigger": true,
-      "query": "AI 生成的产品落地页一股廉价塑料模板味，全是紫粉霓虹渐变大字、三个圆圈图标卡片和编造的提升 300% 假数据，我该怎么下返修指令让它改干净？"
+      "query": "AI 生成的 SaaS 落地页太像廉价模板了，全是紫粉渐变大字、三栏圆圈图标卡片和编造的提升 300% 假数字，我该怎么跟它说才能改得干净克制些？"
     },
     {
       "id": "pos-08",
@@ -57,9 +57,9 @@
     },
     {
       "id": "pos-10",
-      "category": "mode-a-form-validation",
+      "category": "mode-a-form-validation-implicit",
       "should_trigger": true,
-      "query": "我想要求 AI 做注册表单时别在用户刚敲第一个字母就标红报错，等离开输入框再检查，改对了马上消掉红字——帮我优化成准确的交互提示词。"
+      "query": "我想让 Cursor 做个注册表单，别在用户刚敲第一个字母就标红报错，等离开输入框再检查，改对了马上消掉红字——这句话怎么描述才能让编码 AI 一次理解到位？"
     },
     {
       "id": "neg-01",
@@ -81,9 +81,9 @@
     },
     {
       "id": "neg-04",
-      "category": "neighbor:otto-humanize-en",
+      "category": "non-ui-prompt:image-copywriting-en",
       "should_trigger": false,
-      "query": "Line-edit and humanize docs/release-announcement.md so it sounds natural and less stiff without changing any CLI flags or version numbers."
+      "query": "Turn my rough brief for a minimalist dark-mode product launch poster and LinkedIn announcement into a structured Midjourney image prompt and social copywriting prompt."
     },
     {
       "id": "neg-05",
@@ -93,33 +93,33 @@
     },
     {
       "id": "neg-06",
-      "category": "neighbor:otto-code-review",
+      "category": "neighbor:otto-ui-craft-antislop-code",
       "should_trigger": false,
-      "query": "审查当前分支最近两次提交的 TypeScript 代码变更，重点排查权限绕过、并发竞态和异常处理遗漏，输出分级代码审查报告。"
+      "query": "我们项目的 src/pages/Landing.tsx 现在一股 AI 味，紫粉渐变大字和套娃卡片太塑料了，直接帮我修改代码把页面视觉翻新干净，不要只给我提示词。"
     },
     {
       "id": "neg-07",
-      "category": "neighbor:otto-docs",
+      "category": "neighbor:otto-spec-design-first",
       "should_trigger": false,
-      "query": "对照 packages/core/src/router.ts 的真实导出签名，从零编写一份完整的 REST 与 Webhook 接口参考文档并附上 Mermaid 调用时序图。"
+      "query": "先别写代码，先核对现有订单服务的源码实现，把退款状态机、幂等接缝、边界权衡和可验证验收标准梳理成一份技术方案文档。"
     },
     {
       "id": "neg-08",
-      "category": "neighbor:otto-skill-creator",
+      "category": "non-ui-prompt:backend-sql",
       "should_trigger": false,
-      "query": "帮我只读审计本地一个新建的 Agent Skill，检查 frontmatter 路由描述是否和同目录其他技能冲突，不要改动任何文件。"
+      "query": "帮我把“写一个统计最近 30 天复购用户的 PostgreSQL 聚合查询并避免全表扫描”这句话改写成发给编码 AI 的精准后端 SQL 提示词。"
     },
     {
       "id": "neg-09",
-      "category": "general-frontend-bugfix",
+      "category": "neighbor:otto-slide-antislop",
       "should_trigger": false,
-      "query": "排查一下为什么 src/hooks/usePolling.ts 里的 setInterval 在组件卸载后还在重复发请求，帮我修掉这个内存泄漏并补个单元测试。"
+      "query": "AI 生成的季度汇报 PPT 一股廉价模板味，每页都是三栏卡片和塑料图标，帮我直接重做成一套视觉干净、文字完全可编辑的 .pptx 演示文稿。"
     },
     {
       "id": "neg-10",
-      "category": "backend-sql-tuning",
+      "category": "neighbor:polish-github-readme",
       "should_trigger": false,
-      "query": "帮我优化这条 PostgreSQL 订单聚合慢查询 SQL，看看联合索引顺序怎么建能消除临时表排序。"
+      "query": "帮我把开源仓库的 GitHub README.md 首页整体视觉翻新一下，配深浅双主题 SVG 头图并在浏览器里验收明暗模式排版效果。"
     }
   ]
 }

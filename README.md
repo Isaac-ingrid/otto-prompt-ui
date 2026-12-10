@@ -8,7 +8,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/zh-CN/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/zh-CN/hero-light.svg">
-    <img src="./assets/readme/zh-CN/hero-light.svg" width="100%" alt="otto-prompt-ui 主视觉：左侧展示口语升维改写、双语术语映射与去模板感指令定位，右侧对照单展示模糊口语转化为结构化前端规格及 23 项词条、静态拦截与 12 项标准库单测读数">
+    <img src="./assets/readme/zh-CN/hero-light.svg" width="100%" alt="otto-prompt-ui 主视觉：左侧展示口语升维改写、双语术语映射与去模板感指令定位，右侧对照单展示模糊口语转化为结构化前端规格及 23 项词条、静态拦截与 22 项标准库单测读数">
   </picture>
 </p>
 
@@ -33,7 +33,7 @@
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-**Done when:** 终端输出 `Ran 12 tests ... OK` 且退出码为 `0`。
+**Done when:** 终端输出 `Ran 22 tests ... OK` 且退出码为 `0`。
 
 ### 2. 配置要求
 
@@ -41,8 +41,8 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 ### 3. 安装到你的编程智能体
 
-1. **本地挂载或让 Agent 安装（推荐）**：使用本地 `otto-skills` 聚合目录时，直接在宿主的技能配置里挂载 `otto-skills/otto-prompt-ui` 即可；远端仓库发布后，也可以把仓库标识 `Isaac-ingrid/otto-prompt-ui` 发给 Agent 安装。
-2. **使用命令行安装**：远端仓库发布后可通过 `skills` CLI 安装：
+1. **本地挂载或让 Agent 安装（推荐）**：使用本地 `otto-skills` 聚合目录时，直接在宿主的技能配置里挂载 `otto-skills/otto-prompt-ui` 即可；也可以直接把 GitHub 仓库标识 `Isaac-ingrid/otto-prompt-ui` 发给 Agent 安装。
+2. **使用命令行安装**：也可以通过 `skills` CLI 从 GitHub 仓库安装：
 
 ```bash
 npx skills add Isaac-ingrid/otto-prompt-ui
@@ -141,10 +141,10 @@ UI 提示词体检结果 [component]：PASS（结构完整，无空泛词或越�
 
 | 文件 | 作用 |
 | --- | --- |
-| [`scripts/lookup_terms.py`](./scripts/lookup_terms.py) | 自动剥离输入中的围栏代码块、本机路径与疑似密钥，离线检索双语 UI 术语与 Anti-Slop 修正条款（支持 `--mode`、`--category`、`--top`、`--json`） |
-| [`scripts/lint_ui_prompt.py`](./scripts/lint_ui_prompt.py) | 按 `page` / `component` / `patch` 校验候选提示词的必填维度、空泛模板词与未经请求的框架注入（支持 `--text`、`--file`、`--original`、`--strict`、`--json`） |
-| [`references/lexicon.json`](./references/lexicon.json) | 单源离线索引：23 项前端术语（布局骨架、浮层容器、交互状态、动效过渡、排版与无障碍）+ 8 类高频 AI 模板病灶 |
-| [`references/ui-lexicon.md`](./references/ui-lexicon.md) | 1–3 词克制注入原则与五大类术语适用/误用边界速查手册 |
+| [`scripts/lookup_terms.py`](./scripts/lookup_terms.py) | 自动剥离输入中的围栏代码块、本机路径与疑似密钥，离线检索双语 UI 术语与 Anti-Slop 修正条款（支持位置参数或 `--query`，以及 `--mode`、`--category`、`--top`、`--json`） |
+| [`scripts/lint_ui_prompt.py`](./scripts/lint_ui_prompt.py) | 按 `page` / `component` / `patch` 校验候选提示词的必填维度、空泛模板词与未经请求的框架注入（支持 `--text`、`--file`、`--scope`、`--original`、`--allowed-stack`、`--strict`、`--json`） |
+| [`references/lexicon.json`](./references/lexicon.json) | 单源离线索引：23 项前端术语（布局、浮层、状态、动效、排版与无障碍）+ 8 类高频 AI 模板病灶 |
+| [`references/ui-lexicon.md`](./references/ui-lexicon.md) | 1–3 词克制注入原则与五大类术语（布局、浮层、状态、动效、排版与无障碍）适用/误用边界速查手册 |
 | [`references/anti-slop-directives.md`](./references/anti-slop-directives.md) | 7 个方向动词（`quieter` / `distill` / `clarify` / `ground` / `contrast` / `align` / `harden`）与场景差异化约束 |
 | [`references/prompt-patterns.md`](./references/prompt-patterns.md) | `page`、`component`、`patch` 三档结构化前端提示词骨架模板 |
 
@@ -158,7 +158,7 @@ python scripts/lookup_terms.py "左边点列表右边直接看详情，去掉框
 # 仅在浮层分类下检索并输出 JSON
 python scripts/lookup_terms.py "手机底部推上来的半屏面板" --mode terms --category overlay_component --json
 
-# 严格门禁模式体检整页级提示词文件（存在缺失维度或越权栈时返回退出码 1）
+# 严格门禁模式体检整页级提示词文件（存在缺失维度、越权栈或空话告警，即 passed 为 false 时返回退出码 1）
 python scripts/lint_ui_prompt.py --file candidate_prompt.md --scope page --original "做个订单对账台" --strict
 ```
 
@@ -172,7 +172,7 @@ python scripts/lint_ui_prompt.py --file candidate_prompt.md --scope page --origi
 | --- | --- |
 | **宿主兼容** | 宿主中立，兼容任意支持 `SKILL.md` 规范的编码与对话智能体 |
 | **Python 运行时** | Python 3.10+，仅使用标准库（`argparse`、`json`、`pathlib`、`re`、`unittest` 等），零第三方 `pip` 依赖 |
-| **Windows** | 已在 Windows（Python 3.14）实机通过全部 12 项单元测试、严格静态校验与双主题浏览器渲染 QA |
+| **Windows** | 已在 Windows（Python 3.14）实机通过全部 22 项单元测试、严格静态校验与双主题浏览器渲染 QA |
 | **macOS / Linux** | 全程基于 `pathlib` 与 UTF-8 标准库实现，无平台专属 Shell 依赖（待实机验证） |
 | **网络与密钥** | 纯本地离线运行，零网络请求，无需任何外部 API Key |
 
@@ -193,7 +193,7 @@ python scripts/lint_ui_prompt.py --file candidate_prompt.md --scope page --origi
 在仓库根目录运行全量单元测试：
 
 ```bash
-# 运行 12 项标准库单元测试（覆盖词库 schema、输入脱敏、口语检索、越权栈检测与 CLI 子进程）
+# 运行 22 项标准库单元测试（覆盖词库 schema、输入脱敏、口语检索、越权栈检测与 CLI 子进程）
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
@@ -202,6 +202,8 @@ python -m unittest discover -s tests -p "test_*.py" -v
 ```bash
 python ../otto-skill-creator/scripts/validate_skill.py . --public --strict --weak-model --universal --sibling-root ..
 ```
+
+仓库同时在 [`evals/evals.json`](./evals/evals.json) 与 [`evals/triggers.json`](./evals/triggers.json) 中维护任务端到端评测用例与触发边界集（含相邻 Skill 的正负触发对照）。
 
 ## License
 
