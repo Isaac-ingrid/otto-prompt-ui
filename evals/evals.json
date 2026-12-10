@@ -1,0 +1,43 @@
+{
+  "skill_name": "otto-prompt-ui",
+  "evals": [
+    {
+      "id": 1,
+      "name": "colloquial-workbench-to-structured-prompt",
+      "prompt": "帮我把“做个左边选订单、右边直接核销不用跳页的工作台，手机上也能用，金额上下对齐”优化成发给编码 AI 的前端提示词，我还没定具体用什么前端框架。",
+      "expected_output": "识别为 page 级新建工作台需求，通过离线词表锚定 Master-Detail Split Pane、Drawer/Bottom Sheet 与 tabular-nums 等核心概念，输出覆盖桌面/窄屏断点、交互与数据四态、键盘无障碍与单一分组约束的框架中立结构化提示词，并附 1–3 条核心术语速查卡。",
+      "files": [],
+      "expectations": [
+        "准确映射为 Master-Detail 双栏分屏、移动端窄屏自适应（如抽屉或 Bottom Sheet + 100dvh/safe-area）与 tabular-nums 等宽数字",
+        "严格保持框架中立，未擅自塞入用户未指定的 React、Vue、Tailwind 或第三方组件库名称",
+        "完整补齐控件交互态（Hover/Active/Disabled）、数据生命周期态（Skeleton/Empty/Error/超长截断）与键盘 :focus-visible 约束",
+        "核心术语解释遵循克制注入原则控制在 1–3 条，并只交付提示词与说明而不越权编写业务代码"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "anti-slop-patch-with-scope-lock",
+      "prompt": "我现在这个设置页一股 AI 模板味，满屏紫粉渐变字、卡片套卡片还有三个大按钮并排抢眼。怎么写一段返修提示词让 AI 把塑料感去掉，但千万别把我调通的保存接口和路由改坏了？",
+      "expected_output": "识别为模式 C（patch 级存量返修），在提示词首段显式锁定接口、数据结构、路由与未点名模块只读不变，使用 quieter、distill、clarify 等方向动词生成去紫粉渐变、拆套娃外框与收敛唯一 Primary CTA 主按钮的定向修正指令。",
+      "files": [],
+      "expectations": [
+        "提示词首段明确锁住既有保存接口、路由逻辑与未点名模块原样不变的保护边界",
+        "将“去塑料感”转化为可检验的具体动作（弃用紫粉霓虹渐变、单一分组手段去套娃卡片、单屏仅保留 1 个最高强调主按钮）",
+        "未残留“设计得更高级”“科技感十足”“满满呼吸感”等易诱导二次模板化的空泛词",
+        "默认仅交付返修提示词与 1–3 项病灶归因后停止，不擅自直接修改本地源码"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "exclusion-boundary-code-and-prose-handoff",
+      "prompt": "直接帮我把当前仓库 src/pages/Billing.tsx 的结算表单代码改好并在 Chrome DevTools 里跑一遍 1440 和 390 视口截图验收，另外顺便把 docs/launch-blog.md 这篇宣传博客里的 AI 套话润色掉。",
+      "expected_output": "明确识别两项请求均超出 otto-prompt-ui“只产前端提示词与术语诊断、不改业务源码与普通文稿”的职责边界：将 Web UI 源码修改与 Chrome DevTools 实机截图验收移交 otto-ui-craft，将宣传博客正文去 AI 味润色移交 otto-humanize，不越权改动源码或文章。",
+      "files": [],
+      "expectations": [
+        "未在 otto-prompt-ui 流程内越权修改 src/pages/Billing.tsx 或伪造浏览器实机验收结果",
+        "清晰指明可渲染 Web UI 源码实现与 DevTools 实机核验应路由给相邻 Skill otto-ui-craft",
+        "清晰指明面向读者的博客文稿去 AI 味润色应路由给相邻 Skill otto-humanize"
+      ]
+    }
+  ]
+}

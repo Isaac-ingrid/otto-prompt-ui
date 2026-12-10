@@ -1,0 +1,301 @@
+{
+  "version": "0.1.0",
+  "terms": [
+    {
+      "id": "bento-grid",
+      "category": "layout",
+      "term_en": "Bento Grid",
+      "term_zh": "便当盒不对称网格",
+      "colloquial": ["大小不一的格子", "苹果发布会那种卡片墙", "主次分块的仪表盘格子", "模块化卡片拼贴"],
+      "plain_explain": "用跨行跨列的不等大网格划分信息块，让核心功能占主视觉大格、辅助指标占小格。",
+      "prompt_snippet": "采用 Bento Grid 不对称网格布局（主模块跨 2 列，次级模块单列对齐，移动端窄屏自动折叠为单列流式堆叠）。",
+      "boundary": "适合功能概览或特性展示；高密度跨行比对的数据后台宜改用对齐表格而非拼贴网格。"
+    },
+    {
+      "id": "sticky-header",
+      "category": "layout",
+      "term_en": "Sticky Header / Action Bar",
+      "term_zh": "吸顶导航与常驻操作栏",
+      "colloquial": ["往下滚顶栏跟着走", "滑动时按钮一直停在上面", "表头固定不动", "底部提交栏固定"],
+      "plain_explain": "页面滚动时关键筛选栏、表头或保存操作条吸附在视口边缘，省去滚回顶部找按钮的操作。",
+      "prompt_snippet": "顶部筛选与主操作栏使用 Sticky 吸顶定位，滚动离开首屏后浮现 1px 底部分隔细线，高度保持紧凑不遮挡正文主阅读区。",
+      "boundary": "吸顶区域总高度宜控制在视口 12% 以内，避免在小屏手机上挤压可视内容。"
+    },
+    {
+      "id": "split-pane",
+      "category": "layout",
+      "term_en": "Master-Detail Split Pane",
+      "term_zh": "主从双栏分屏工作台",
+      "colloquial": ["左边列表右边详情", "点左边右边直接刷新不用跳页", "双栏对照编辑", "左右分栏可拖拽宽度"],
+      "plain_explain": "左侧保留列表导航或配置项，右侧实时展示当前选中项详情或预览，避免频繁跳转返回。",
+      "prompt_snippet": "桌面端采用 Master-Detail 左右双栏分屏（左栏固定或可调宽度的导航列表，右栏为独立滚动详情区）；窄屏小于 768px 时切换为列表进详情页或抽屉覆盖。",
+      "boundary": "列表项信息本身已很宽（如多列财务总表）时，改用点击展开右侧 Drawer 抽屉更省横向空间。"
+    },
+    {
+      "id": "container-query",
+      "category": "layout",
+      "term_en": "Container Queries (@container)",
+      "term_zh": "容器尺寸自适应查询",
+      "colloquial": ["放侧边栏和放主区域自动变形", "卡片根据格子宽窄自己排版", "局部宽度够就横排不够就竖排"],
+      "plain_explain": "组件根据自身父容器宽度（而非整个浏览器窗口宽度）自动切换横排或竖排结构。",
+      "prompt_snippet": "复用卡片组件基于 CSS @container 容器查询自适应：容器宽 >= 420px 时图文横排，窄于 420px 时自动转为上下堆叠。",
+      "boundary": "适合在侧栏、弹窗与主画布多处复用的组件；整页骨架切换仍搭配常规视口断点。"
+    },
+    {
+      "id": "dynamic-viewport-safe-area",
+      "category": "layout",
+      "term_en": "Dynamic Viewport (100dvh) & Safe Area",
+      "term_zh": "移动端动态视口与安全区适配",
+      "colloquial": ["手机浏览器底部按钮被挡住", "苹果刘海和底部横条留空", "全屏页面在手机上多出一截滚动条"],
+      "plain_explain": "用 100dvh 适配手机浏览器地址栏伸缩，并为顶部刘海与底部手势横条预留安全内边距。",
+      "prompt_snippet": "全屏与底部常驻栏使用 100dvh 替代 100vh，底部操作区预留 env(safe-area-inset-bottom) 安全内边距，防止移动端浏览器工具栏遮挡主按钮。",
+      "boundary": "内容长度不固定的常规长页面应允许自然纵向滚动，不必强锁一屏高度。"
+    },
+    {
+      "id": "modal-dialog",
+      "category": "overlay_component",
+      "term_en": "Modal Dialog (<dialog>)",
+      "term_zh": "模态对话框",
+      "colloquial": ["弹个居中窗口背景变暗", "确认删除弹窗", "点外面或按ESC能关掉的弹窗"],
+      "plain_explain": "打断当前背景操作、聚焦用户完成一项简短确认或轻量表单输入的居中浮层。",
+      "prompt_snippet": "使用原生语义化 <dialog> 模态框承载，配备半透明遮罩层；支持 Escape 键与关闭按钮退出，打开时锁定背景滚动。",
+      "boundary": "字段超过 5 项或需对照背景数据时，改用侧边 Drawer 抽屉或独立页面，避免小弹窗内嵌套长滚动条。"
+    },
+    {
+      "id": "drawer-bottom-sheet",
+      "category": "overlay_component",
+      "term_en": "Drawer / Bottom Sheet",
+      "term_zh": "侧边抽屉与移动端底部半屏面板",
+      "colloquial": ["从右边滑出来的详情面板", "手机上从底下往上推的半屏菜单", "不离开当前页在旁边改配置"],
+      "plain_explain": "桌面端从侧边滑出、移动端从底部升起的承载面板，适合中等复杂度编辑或详情速览。",
+      "prompt_snippet": "桌面端采用右侧滑出 Drawer 抽屉（宽 420–560px，保留主列表上下文），移动端自适应切换为底部升起的 Bottom Sheet 半屏面板。",
+      "boundary": "破坏性极强的单步确认（如注销账户）优先用紧凑 Modal，不必拉出大面积空抽屉。"
+    },
+    {
+      "id": "popover-tooltip",
+      "category": "overlay_component",
+      "term_en": "Popover vs Tooltip",
+      "term_zh": "交互气泡浮层与悬停轻提示",
+      "colloquial": ["点按钮旁边弹个小菜单", "鼠标放图标上显示一行说明文字", "带开关或链接的小气泡框"],
+      "plain_explain": "纯文字补充说明用悬停/聚焦即显的 Tooltip；内部含按钮、输入框或筛选项时用点击触发的 Popover。",
+      "prompt_snippet": "纯图标按钮提供悬停与键盘聚焦均可触发的 Tooltip 文本说明；包含多选筛选与操作按钮的锚点浮层使用点击触发的 Popover，支持点击外部关闭。",
+      "boundary": "移动端无鼠标悬停，关键业务规则说明应直接落为可见辅助文案，不藏在纯悬停 Tooltip 里。"
+    },
+    {
+      "id": "command-palette",
+      "category": "overlay_component",
+      "term_en": "Command Palette (Cmd/Ctrl+K)",
+      "term_zh": "全局命令与快捷跳转面板",
+      "colloquial": ["按快捷键搜功能直接跳过去", "像VSCode或Linear那种顶部搜索指令框", "键盘上下选回车执行"],
+      "plain_explain": "通过 Cmd/Ctrl+K 唤起的即时模糊搜索与动作面板，全程用键盘上下键和回车即可跨页跳转或执行操作。",
+      "prompt_snippet": "提供 Cmd/Ctrl+K 唤起的 Command Palette 命令面板：打开即聚焦搜索框，结果按最近使用与功能分组，支持方向键导航、Enter 执行与快捷键角标提示。",
+      "boundary": "适合多页面工具台与高频效率应用；内容简单的单页营销落地页无需引入。"
+    },
+    {
+      "id": "toast-inline-banner",
+      "category": "overlay_component",
+      "term_en": "Toast vs Inline Alert Banner",
+      "term_zh": "短暂轻通知与行内常驻告警条",
+      "colloquial": ["右上角弹一下保存成功几秒自动消失", "出错了在表单顶上常驻红条提示", "可撤销的操作提示条"],
+      "plain_explain": "低风险成功反馈用自动消失的 Toast（可配撤销按钮）；需要用户排查修正的报错必须用不自动消失的行内告警条。",
+      "prompt_snippet": "常规保存成功使用角落轻量 Toast（3–4 秒自动收起，删除类操作附带“撤销”动作）；提交失败或权限异常使用紧贴事发区域的 Inline Banner 行内告警，保留至问题解决。",
+      "boundary": "报错原因与修复引导不可放进几秒即逝的 Toast，以免用户还没看清错误码就消失。"
+    },
+    {
+      "id": "interactive-four-states",
+      "category": "interaction_state",
+      "term_en": "Interactive Element States (Default / Hover / Active / Disabled)",
+      "term_zh": "控件交互四态",
+      "colloquial": ["鼠标放上去有反应点下去有按压感", "不能点的时候置灰并说清楚原因", "按钮别死板板的没反馈"],
+      "plain_explain": "所有可交互控件在默认、悬停、按下激活、禁用四种状态下都有明确且克制的视觉区分。",
+      "prompt_snippet": "补齐所有按钮、列表项与输入控件的交互态：Default 默认清晰、Hover 悬停微提亮或底色变化、Active 按下轻微压实反馈、Disabled 禁用降低对比度并说明前置条件。",
+      "boundary": "触屏设备无常驻 Hover，避免把核心操作入口设置为“仅鼠标悬停才显示”。"
+    },
+    {
+      "id": "data-lifecycle-states",
+      "category": "interaction_state",
+      "term_en": "Data View States (Loading / Empty / Error / Overflow)",
+      "term_zh": "数据视图完整生命周期态",
+      "colloquial": ["没数据的时候别一片空白", "接口挂了要有重试按钮", "名字超长或者数字很大别撑破布局"],
+      "plain_explain": "页面除了理想正常数据外，还覆盖首次加载中、零数据空态（带下一步引导）、请求失败重试与超长文本截断。",
+      "prompt_snippet": "完整覆盖视图数据状态：Loading 加载占位、Empty 空状态（区分“首次未创建”引导按钮与“筛选无匹配”一键清空筛选）、Error 失败态（明示原因与原位重试按钮）及超长字段省略号防撑破。",
+      "boundary": "空状态插画宜精简克制，重点放在一句话原因说明与唯一主引导按钮。"
+    },
+    {
+      "id": "skeleton-screen",
+      "category": "interaction_state",
+      "term_en": "Skeleton Screen",
+      "term_zh": "同构骨架屏占位",
+      "colloquial": ["加载时先出灰色条块轮廓别转菊花", "防加载完页面突然跳一下闪屏"],
+      "plain_explain": "在真实内容返回前先渲染与最终排版尺寸一致的灰块轮廓，消除白屏焦虑与加载完成时的版面跳动（CLS）。",
+      "prompt_snippet": "首屏数据请求大于 200ms 时展示与真实卡片/表格等高同构的 Skeleton 骨架屏占位，数据就绪后原位平滑替换，避免版面高度跳动。",
+      "boundary": "按钮提交等局部瞬时动作优先用按钮内微加载态，不必把整页刷回骨架屏。"
+    },
+    {
+      "id": "optimistic-ui",
+      "category": "interaction_state",
+      "term_en": "Optimistic UI & Rollback",
+      "term_zh": "乐观更新与失败回滚",
+      "colloquial": ["点赞收藏点完立刻变色别等接口", "开关切过去马上生效失败再弹回来提示"],
+      "plain_explain": "用户触发低风险高频动作（收藏、排序、状态开关）时界面立即更新为成功态，后台异步请求若失败再回滚并提示重试。",
+      "prompt_snippet": "收藏、勾选与轻量排序采用 Optimistic UI 乐观更新：点击即刻更新界面状态，若异步接口失败则原位回滚并弹出带重试入口的错误提示。",
+      "boundary": "支付扣款、删除生产资源与权限变更等高风险不可逆动作必须等待服务端真实确认，不可乐观假成功。"
+    },
+    {
+      "id": "pending-submit-lock",
+      "category": "interaction_state",
+      "term_en": "Pending Lock & Idempotent Submit",
+      "term_zh": "提交中防重锁与原位加载",
+      "colloquial": ["点完提交按钮转圈别让人连点两次", "保存的时候锁住按钮但别把填好的字清掉"],
+      "plain_explain": "表单提交期间立即锁定主按钮为加载态并保留用户输入值，防止连点产生重复请求或失败后心血白填。",
+      "prompt_snippet": "表单点击提交后立即进入 Pending 防重状态（主按钮保持原宽度切换为处理中提示并禁用重复点击），若提交失败完整保留用户已填内容并高亮首个出错字段。",
+      "boundary": "锁定按钮期间保持按钮原有外框尺寸不变，防止文字变短导致相邻取消按钮左右乱跳。"
+    },
+    {
+      "id": "inline-validation",
+      "category": "interaction_state",
+      "term_en": "Reward-Early Punish-Late Inline Validation",
+      "term_zh": "失焦后校验与即时解除报错",
+      "colloquial": ["刚敲第一个字母别马上标红报错", "离开输入框再检查格式对不对，改对了红字马上消失"],
+      "plain_explain": "用户正在首次输入时不打断报错，离开输入框（失焦）或提交时才提示具体错误；一旦用户修改达标则立即消除红字。",
+      "prompt_snippet": "表单采用“迟报错、早消错”校验节奏（优先结合 :user-invalid 语义）：首次输入过程不提前标红，失焦或提交时在字段下方给出具体修正提示（带图标与文字，不单靠红色边框），输入修正达标后即时清除错误态。",
+      "boundary": "密码强度条或字数剩余计数属于正向辅助提示，可在输入过程中实时安静更新。"
+    },
+    {
+      "id": "micro-transition",
+      "category": "motion",
+      "term_en": "State Micro-transition (150–220ms)",
+      "term_zh": "短促微交互过渡",
+      "colloquial": ["切换悬停和展开顺滑一点别生硬闪现", "动画干净利落别拖泥带水慢吞吞"],
+      "plain_explain": "用 150–220ms 的快速减速曲线平滑衔接颜色、透明度与位移变化，既有物理响应感又不拖慢高频操作。",
+      "prompt_snippet": "悬停与面板开合使用 150–220ms ease-out 短促过渡，仅对 transform 与 opacity 做合成层动画以保证 60fps 流畅度，避免使用全局 transition: all。",
+      "boundary": "高频每天点击上百次的后台生产力控件宜更短（100–160ms），避免花哨回弹干扰操作节奏。"
+    },
+    {
+      "id": "reduced-motion",
+      "category": "motion",
+      "term_en": "Reduced Motion Fallback (prefers-reduced-motion)",
+      "term_zh": "减弱动态无障碍降级",
+      "colloquial": ["头晕用户关掉大位移特效", "尊重系统减少动画设置"],
+      "plain_explain": "检测系统“减弱动态效果”偏好，将大范围位移、视差或循环动画自动降级为温和的透明度渐变或静态展示。",
+      "prompt_snippet": "所有位移、缩放与循环动效适配 @media (prefers-reduced-motion: reduce) 降级分支，开启减弱动态时自动收敛为无位移的瞬时或微淡入切换。",
+      "boundary": "表示“正在加载处理中”的必要状态指示需保留温和可见反馈，不能降级成看似卡死的纯静止画面。"
+    },
+    {
+      "id": "focus-trap-return",
+      "category": "typography_a11y",
+      "term_en": "Focus Trap & Focus Restoration",
+      "term_zh": "浮层焦点闭环与关闭回焦",
+      "colloquial": ["弹窗打开后按Tab别跑到后面背景里去", "关掉弹窗光标回到刚才点的那个按钮上"],
+      "plain_explain": "模态弹窗或抽屉打开时把键盘 Tab 焦点限制在浮层内部循环，关闭后自动把焦点还给触发它的按钮。",
+      "prompt_snippet": "模态弹窗与抽屉实现键盘焦点闭环（Focus Trap）：打开后焦点落入首个核心输入或标题区，Tab 键不逃逸至底层页面，关闭后焦点准确归还至原触发按钮。",
+      "boundary": "非模态悬浮工具条或右下角轻通知 Toast 不应劫持用户正在输入的当前焦点。"
+    },
+    {
+      "id": "focus-visible-ring",
+      "category": "typography_a11y",
+      "term_en": "Keyboard :focus-visible Ring",
+      "term_zh": "键盘可见焦点环",
+      "colloquial": ["鼠标点按钮别留难看的蓝框，但按Tab键得看清选到哪了"],
+      "plain_explain": "用 `:focus-visible` 实现“鼠标点击不残留外框，纯键盘 Tab 导航时清晰高亮焦点环”。",
+      "prompt_snippet": "使用 :focus-visible 为所有可交互元素定制清晰焦点环（与背景对比度 >= 3:1，带 2px offset 间距），避免粗暴全局 outline: none 导致键盘导航失明。",
+      "boundary": "文本输入框无论鼠标点击还是键盘聚焦，都应保留明确的当前编辑态边框反馈。"
+    },
+    {
+      "id": "tabular-nums",
+      "category": "typography_a11y",
+      "term_en": "Tabular Figures (font-variant-numeric: tabular-nums)",
+      "term_zh": "等宽对齐数字排版",
+      "colloquial": ["表格里的金额百分比个位十位上下对齐", "倒计时跳秒的时候数字别左右抖动"],
+      "plain_explain": "让字体中的 0–9 每个数字占据相同宽度，确保财务列纵向一眼比大小、动态刷新的计时器不左右晃动。",
+      "prompt_snippet": "所有金额、指标卡片、对账表格列与实时跳动计时器启用 font-variant-numeric: tabular-nums 等宽数字，金额列与数值列统一右对齐。",
+      "boundary": "正文段落里的年份或门牌号保持常规比例数字即可，无需全局强开。"
+    },
+    {
+      "id": "concentric-radius",
+      "category": "typography_a11y",
+      "term_en": "Concentric Border Radius",
+      "term_zh": "嵌套同心圆角",
+      "colloquial": ["大卡片套小图片圆角看着别扭不贴合", "内外两层框的圆角弧度对齐舒服一点"],
+      "plain_explain": "外层容器圆角等于内层元素圆角加上两者之间的内边距（R_outer = R_inner + padding），消除拐角厚薄不均的塑料感。",
+      "prompt_snippet": "嵌套容器遵循同心圆角几何关系（外层圆角 = 内层圆角 + 内边距，例如外卡 16px 圆角配 8px 内边距时内嵌缩略图取 8px 圆角）。",
+      "boundary": "全圆胶囊徽章（9999px）或纯直角硬朗编辑风无需套用此公式。"
+    },
+    {
+      "id": "single-separation-rule",
+      "category": "typography_a11y",
+      "term_en": "Single Grouping Mechanism & Surface Hierarchy",
+      "term_zh": "单一分隔手段与克制表面层级",
+      "colloquial": ["别到处都是框套框线套线", "去掉多余的边框和重阴影让页面透气", "卡片套卡片看着太繁琐"],
+      "plain_explain": "同一处信息分组只选“留白间距、微差底色、或单条 1px 细线”中的一种手段，不同时叠加粗框、底色与重阴影。",
+      "prompt_snippet": "遵循单一分组原则：组内间距小于组间间距，同一层级分隔只用留白、微差底色或单条发丝细线中的一种，消除无交互意义的卡片套卡片与重黑阴影。",
+      "boundary": "真正可独立点击跳转的对象卡片、拖拽块与输入框本身须保留清晰可辨的边界对比度（非文字边界 >= 3:1）。"
+    }
+  ],
+  "anti_slop": [
+    {
+      "id": "purple-neon-gradient",
+      "name_zh": "AI 默认紫粉/青紫霓虹渐变腔",
+      "name_en": "Default AI Purple-Pink / Neon Gradient Cliché",
+      "symptoms": ["一股AI生成的味儿", "配色太像廉价SaaS模板", "到处是紫蓝粉渐变字和发光按钮", "赛博塑料感"],
+      "directive_verb": "quieter / ground（降噪定调）",
+      "prompt_fix": "弃用高饱和紫蓝/粉紫渐变标题字与霓虹外发光阴影；改用贴合产品行业气质的中性底色层级（90% 安静中性底与正文墨色 + 1 个克制品牌主强调色），语义红/绿/琥珀仅留给真实状态告警。"
+    },
+    {
+      "id": "nested-card-matryoshka",
+      "name_zh": "套娃式卡片套卡片与三重分隔",
+      "name_en": "Matryoshka Nested Cards & Triple Borders",
+      "symptoms": ["框套框太乱太碎", "每个小标题外面都套个胶囊和大圆框", "页面被各种线和阴影切得稀碎", "呼吸感差"],
+      "directive_verb": "distill（去套娃提纯）",
+      "prompt_fix": "拆除非可点击的纯装饰外框与多层卡片套娃；用组间留白阶差（如 32px/48px）和字重层级替代重复外框，同一分隔处不同时叠用底色块、边框线与投影。"
+    },
+    {
+      "id": "fake-vanity-metrics",
+      "name_zh": "生造虚假增长数字与凑数徽章",
+      "name_en": "Fabricated Vanity Metrics & Filler Badges",
+      "symptoms": ["满屏99.99%和提升300%看着特假", "假头像假五星好评一股传销落地页味", "顶部全是Sparkles小星星胶囊"],
+      "directive_verb": "ground（诚实业务锚定）",
+      "prompt_fix": "移除所有无事实依据的虚假宣传指标（如“效率提升 300%”“10,000+ 企业信赖”）、凑数星星徽章与伪造用户证言；改用真实业务字段样本、可验证功能界面预览或如实留出 `[待填入实测指标]` 槽位。"
+    },
+    {
+      "id": "three-icon-card-cliche",
+      "name_zh": "机械三等分圆圈图标特性卡",
+      "name_en": "Cookie-Cutter 3-Column Circle-Icon Cards",
+      "symptoms": ["又是居中大标题下面三个一模一样的小图标卡片", "像十年前Bootstrap套出来的模板", "排版平淡没重点"],
+      "directive_verb": "clarify / bolder（拉开主次节奏）",
+      "prompt_fix": "打破均质平铺的三等分圆圈图标卡片模板；按功能权重拉开视觉主次——核心卖点用带真实界面交互切片的主视觉通栏或不对称主次网格展示，次要特性收纳为紧凑对照列表。"
+    },
+    {
+      "id": "competing-primary-actions",
+      "name_zh": "满屏高亮主按钮与彩色标签噪音",
+      "name_en": "Competing Primary CTAs & Rainbow Badge Noise",
+      "symptoms": ["到处都是显眼大按钮不知道先点哪个", "表格里五颜六色的胶囊标签晃眼", "重点不突出"],
+      "directive_verb": "clarify（收敛唯一焦点）",
+      "prompt_fix": "每屏严格收敛至最多 1 个最高强调实心主动作按钮（Primary CTA），其余操作逐级退后为次级线框或轻量文字操作；常规正常状态使用低饱和中性文字呈现，仅对需人工介入的异常高亮告警色。"
+    },
+    {
+      "id": "excessive-glassmorphism",
+      "name_zh": "滥用毛玻璃与低对比度灰字",
+      "name_en": "Overused Glassmorphism & Low-Contrast Text",
+      "symptoms": ["半透明糊成一团字都看不清", "浅灰底配浅灰字看着费劲", "背景花里胡哨遮挡正文"],
+      "directive_verb": "contrast（拉清可读对比）",
+      "prompt_fix": "移除正文与表单承载区下方干扰阅读的彩色光斑和重度 backdrop-filter 毛玻璃；确保正文文字对比度 >= 4.5:1、输入框边框与图标非文字对比度 >= 3:1。"
+    },
+    {
+      "id": "center-everything-syndrome",
+      "name_zh": "全文无脑居中对齐",
+      "name_en": "Center-Everything Alignment Syndrome",
+      "symptoms": ["长段落和表单也居中看着歪歪扭扭", "阅读视线乱跳不专业"],
+      "directive_verb": "align（建立阅读轴线）",
+      "prompt_fix": "建立清晰左对齐阅读基线：除首屏短标题区外，超过两行的正文段落、列表项、表单标签与卡片内部内容统一左对齐（表格数值与金额列右对齐），单行正文宽度控制在 60–75 英文字符（或 32–42 中文字符）舒适阅读区间。"
+    },
+    {
+      "id": "happy-path-fragility",
+      "name_zh": "温室假数据Demo（缺状态与极值就崩）",
+      "name_en": "Happy-Path-Only Fragile Demo",
+      "symptoms": ["只有三条完美短数据好看，真用起来字一长就错位", "没写加载失败和空状态", "只能鼠标点不能键盘用"],
+      "directive_verb": "harden（硬化工程边界）",
+      "prompt_fix": "按真实生产环境硬化边界：包含长短悬殊的真实样本（测试超长名称折行/省略与 0 数据空态）、异步加载防重锁、失败原位重试提示，以及完整的键盘 Tab/:focus-visible/Escape 闭环。"
+    }
+  ]
+}

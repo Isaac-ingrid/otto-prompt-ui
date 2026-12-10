@@ -1,0 +1,125 @@
+{
+  "skill_name": "otto-prompt-ui",
+  "cases": [
+    {
+      "id": "pos-01",
+      "category": "mode-a-page",
+      "should_trigger": true,
+      "query": "我想让编码 AI 帮我做一个左边选工单、右边直接处理详情不用跳页的后台，手机上也能用，帮我把这句话改写成专业严谨的前端提示词。"
+    },
+    {
+      "id": "pos-02",
+      "category": "mode-a-component",
+      "should_trigger": true,
+      "query": "帮我写一段发给 AI 的组件提示词：做一个危险操作的删除确认小弹窗，点完确认按钮别让人连点两次，键盘按 ESC 能关掉。"
+    },
+    {
+      "id": "pos-03",
+      "category": "mode-a-mobile",
+      "should_trigger": true,
+      "query": "怎么写前端 prompt 才能让 AI 做出来的手机网页底部按钮不被浏览器工具栏和全面屏小横条挡住，而且加载的时候别白屏乱跳？"
+    },
+    {
+      "id": "pos-04",
+      "category": "mode-b-colloquial-to-term",
+      "should_trigger": true,
+      "query": "页面往下滚的时候顶部筛选条一直吸在上面、表格里的金额个位十位上下对齐，这两种界面效果在前端专业术语里叫什么？提示词里怎么写最准确？"
+    },
+    {
+      "id": "pos-05",
+      "category": "mode-b-term-to-plain",
+      "should_trigger": true,
+      "query": "刚才 AI 回复我说表单弹窗要加 Focus Trap、:focus-visible 还有 Optimistic UI 回滚，能用大白话给我拆解一下它们在界面上分别是什么效果、什么场景不能乱用吗？"
+    },
+    {
+      "id": "pos-06",
+      "category": "mode-b-component-distinction",
+      "should_trigger": true,
+      "query": "鼠标放图标上出文字说明，和点一下按钮旁边弹出带筛选开关的小气泡框，在写 UI 提示词时应该怎么区分描述？"
+    },
+    {
+      "id": "pos-07",
+      "category": "mode-c-antislop-landing",
+      "should_trigger": true,
+      "query": "AI 生成的产品落地页一股廉价塑料模板味，全是紫粉霓虹渐变大字、三个圆圈图标卡片和编造的提升 300% 假数据，我该怎么下返修指令让它改干净？"
+    },
+    {
+      "id": "pos-08",
+      "category": "mode-c-antislop-patch-lock",
+      "should_trigger": true,
+      "query": "现在后台统计区框套框太碎了，到处都是阴影和彩色胶囊按钮。帮我拟一段局部返修提示词去掉套娃感，但要锁死别动我已经调通的接口和路由。"
+    },
+    {
+      "id": "pos-09",
+      "category": "mode-a-en-rewrite",
+      "should_trigger": true,
+      "query": "Turn my rough idea 'a clean command search popup with keyboard navigation and smooth quick animation without breaking reduced motion' into a structured, framework-agnostic frontend UI prompt."
+    },
+    {
+      "id": "pos-10",
+      "category": "mode-a-form-validation",
+      "should_trigger": true,
+      "query": "我想要求 AI 做注册表单时别在用户刚敲第一个字母就标红报错，等离开输入框再检查，改对了马上消掉红字——帮我优化成准确的交互提示词。"
+    },
+    {
+      "id": "neg-01",
+      "category": "neighbor:otto-ui-craft-implement",
+      "should_trigger": false,
+      "query": "直接帮我重构当前仓库 src/components/OrderDrawer.tsx 的布局和四态代码，并在本地启动服务用 Chrome DevTools 截 1440 和 390 视口核验对比度。"
+    },
+    {
+      "id": "neg-02",
+      "category": "neighbor:otto-ui-craft-compare-html",
+      "should_trigger": false,
+      "query": "给我们的跨境结算产品直接写出 3 套风格完全不同的可运行 HTML 首屏方案，并用脚本打包成同屏切换视口的 compare.html 对比页。"
+    },
+    {
+      "id": "neg-03",
+      "category": "neighbor:otto-humanize-blog",
+      "should_trigger": false,
+      "query": "帮我把这篇发在公众号的技术复盘文章去一下 AI 味，删掉生硬的翻译腔和营销夸张套话，但保留原有的故障时间线与实测吞吐数字。"
+    },
+    {
+      "id": "neg-04",
+      "category": "neighbor:otto-humanize-en",
+      "should_trigger": false,
+      "query": "Line-edit and humanize docs/release-announcement.md so it sounds natural and less stiff without changing any CLI flags or version numbers."
+    },
+    {
+      "id": "neg-05",
+      "category": "neighbor:otto-diagram-studio",
+      "should_trigger": false,
+      "query": "帮我画一张支持深浅双主题配色的多智能体任务派发架构与状态流转 SVG 矢量图，嵌入到项目文档首页。"
+    },
+    {
+      "id": "neg-06",
+      "category": "neighbor:otto-code-review",
+      "should_trigger": false,
+      "query": "审查当前分支最近两次提交的 TypeScript 代码变更，重点排查权限绕过、并发竞态和异常处理遗漏，输出分级代码审查报告。"
+    },
+    {
+      "id": "neg-07",
+      "category": "neighbor:otto-docs",
+      "should_trigger": false,
+      "query": "对照 packages/core/src/router.ts 的真实导出签名，从零编写一份完整的 REST 与 Webhook 接口参考文档并附上 Mermaid 调用时序图。"
+    },
+    {
+      "id": "neg-08",
+      "category": "neighbor:otto-skill-creator",
+      "should_trigger": false,
+      "query": "帮我只读审计本地一个新建的 Agent Skill，检查 frontmatter 路由描述是否和同目录其他技能冲突，不要改动任何文件。"
+    },
+    {
+      "id": "neg-09",
+      "category": "general-frontend-bugfix",
+      "should_trigger": false,
+      "query": "排查一下为什么 src/hooks/usePolling.ts 里的 setInterval 在组件卸载后还在重复发请求，帮我修掉这个内存泄漏并补个单元测试。"
+    },
+    {
+      "id": "neg-10",
+      "category": "backend-sql-tuning",
+      "should_trigger": false,
+      "query": "帮我优化这条 PostgreSQL 订单聚合慢查询 SQL，看看联合索引顺序怎么建能消除临时表排序。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="376" viewBox="0 0 1200 376"
+     role="img" aria-labelledby="opui-workflow-dark-title opui-workflow-dark-desc">
+  <title id="opui-workflow-dark-title">otto-prompt-ui 上游提示词三步闭环与下游分工</title>
+  <desc id="opui-workflow-dark-desc">展示 otto-prompt-ui 从判粒度与脱敏查词，到分级组装与静态体检拦截，再到只读交付提示词或按需移交 otto-ui-craft 实现的三步工作流。</desc>
+
+  <!-- Outer frame -->
+  <rect x="1" y="1" width="1198" height="374" rx="22" fill="#0F1218" stroke="#262E3D" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g id="workflow-header" transform="translate(54 38)">
+    <text x="0" y="14" fill="#8BA8DE" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="0.4">前端提示词工作流 · 脱敏查词 · 分级门禁 · 上下游解耦</text>
+    <line x1="0" y1="30" x2="1092" y2="30" stroke="#242C3B" stroke-width="1"/>
+  </g>
+
+  <!-- Step 01: Scope & Redacted Lookup -->
+  <g id="step-1" transform="translate(54 88)">
+    <rect x="0" y="0" width="326" height="224" rx="14" fill="#161B24" stroke="#262E3D" stroke-width="1.2"/>
+    <text x="24" y="34" fill="#8590A6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">STEP 01  ·  输入脱敏</text>
+    <text x="24" y="66" fill="#F0F2F7" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">判粒度与离线查词</text>
+    <line x1="24" y1="82" x2="302" y2="82" stroke="#242C3B" stroke-width="1"/>
+
+    <text x="24" y="112" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">定档整页 / 单组件 / 局部微调</text>
+    <text x="24" y="140" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">剥离代码块、本机路径与密钥</text>
+    <text x="24" y="168" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">命中 1–3 个核心术语与边界</text>
+
+    <rect x="24" y="182" width="184" height="28" rx="14" fill="#1D2432"/>
+    <text x="116" y="201" text-anchor="middle" fill="#C3CAD8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">lookup_terms.py</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <g id="arrow-1-2">
+    <line x1="388" y1="200" x2="410" y2="200" stroke="#8BA8DE" stroke-width="2"/>
+    <polygon points="408,193 420,200 408,207" fill="#8BA8DE"/>
+  </g>
+
+  <!-- Step 02: Focal Gate — Lint & Guardrails -->
+  <g id="step-2" transform="translate(426 88)">
+    <rect x="0" y="0" width="348" height="224" rx="14" fill="#161B24" stroke="#33415C" stroke-width="1.6" data-theme-role="focal-card"/>
+    <text x="24" y="34" fill="#8BA8DE" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">STEP 02  ·  质量门禁</text>
+    <rect x="236" y="15" width="88" height="26" rx="13" fill="#1C2638"/>
+    <text x="280" y="33" text-anchor="middle" fill="#8BA8DE" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">静态体检</text>
+
+    <text x="24" y="66" fill="#F0F2F7" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">分级组装与越权拦截</text>
+    <line x1="24" y1="82" x2="324" y2="82" stroke="#242C3B" stroke-width="1"/>
+
+    <text x="24" y="112" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">7 个方向动词替换空泛形容词</text>
+    <text x="24" y="140" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">核验视口、四态、焦点与锁范围</text>
+    <text x="24" y="168" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">拦截未请求的前端框架或组件库</text>
+
+    <rect x="24" y="182" width="198" height="28" rx="14" fill="#1C2638"/>
+    <text x="123" y="201" text-anchor="middle" fill="#8BA8DE" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">lint_ui_prompt.py</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <g id="arrow-2-3">
+    <line x1="782" y1="200" x2="804" y2="200" stroke="#8590A6" stroke-width="2"/>
+    <polygon points="802,193 814,200 802,207" fill="#8590A6"/>
+  </g>
+
+  <!-- Step 03: Read-Only Handoff -->
+  <g id="step-3" transform="translate(820 88)">
+    <rect x="0" y="0" width="326" height="224" rx="14" fill="#161B24" stroke="#262E3D" stroke-width="1.2"/>
+    <text x="24" y="34" fill="#8590A6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">STEP 03  ·  默认零改码</text>
+    <text x="24" y="66" fill="#F0F2F7" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">交付提示词或移交落地</text>
+    <line x1="24" y1="82" x2="302" y2="82" stroke="#242C3B" stroke-width="1"/>
+
+    <text x="24" y="112" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">输出可直接复制的提示词块</text>
+    <text x="24" y="140" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">附 1–3 条术语速查与默认假设</text>
+    <text x="24" y="168" fill="#C3CAD8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">写源码与实机验收交下游执行</text>
+
+    <rect x="24" y="182" width="194" height="28" rx="14" fill="#1D2432"/>
+    <text x="121" y="201" text-anchor="middle" fill="#C3CAD8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">→ otto-ui-craft</text>
+  </g>
+
+  <!-- Footer telemetry line -->
+  <line x1="54" y1="328" x2="1146" y2="328" stroke="#242C3B" stroke-width="1"/>
+  <text x="600" y="355" text-anchor="middle" fill="#8590A6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">Python 3.10+ 纯标准库离线运行 · 无需 API Key 或联网词库 · 默认只产提示词不改业务源码</text>
+</svg>

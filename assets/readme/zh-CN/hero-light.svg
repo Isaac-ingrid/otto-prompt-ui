@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="408" viewBox="0 0 1200 408"
+     role="img" aria-labelledby="opui-hero-light-title opui-hero-light-desc">
+  <title id="opui-hero-light-title">otto-prompt-ui — 前端提示词升维与双语交互术语映射 Skill</title>
+  <desc id="opui-hero-light-desc">otto-prompt-ui 首页主视觉：左侧说明口语升维改写、双语术语映射与去模板感指令的定位，右侧对照单展示模糊口语需求转化为结构化规格及离线词库与静态门禁实测读数。</desc>
+
+  <!-- Blueprint ivory / midnight steel canvas -->
+  <rect x="1" y="1" width="1198" height="406" rx="22" fill="#F7F7F5" stroke="#DFDFE4" stroke-width="1.5"/>
+
+  <!-- Left column architectural hairlines -->
+  <line x1="54" y1="74" x2="546" y2="74" stroke="#E6E7EC" stroke-width="1"/>
+  <line x1="54" y1="316" x2="546" y2="316" stroke="#E6E7EC" stroke-width="1"/>
+
+  <!-- Left: Editorial Typography -->
+  <g id="hero-copy" transform="translate(54 44)">
+    <text x="0" y="14" fill="#2B4270" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="0.4">口语升维改写 · 双语术语映射 · 去模板感指令</text>
+
+    <text x="0" y="96" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.4">otto-prompt-ui</text>
+
+    <text x="0" y="150" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500">把模糊界面直觉写成严谨前端提示词，</text>
+    <text x="0" y="184" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500">动工前先补齐断点、四态与无障碍边界。</text>
+
+    <text x="0" y="232" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">内置 23 项 UI 术语、8 类模板病灶与 2 个纯标准库脚本；</text>
+    <text x="0" y="260" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">默认只交付提示词与诊断，不越权改动项目源码。</text>
+
+    <!-- Anchor stamp + inline granularity strip -->
+    <g transform="translate(0 290)">
+      <rect x="0" y="0" width="128" height="32" rx="16" fill="#131620"/>
+      <text x="64" y="21" text-anchor="middle" fill="#F7F7F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">3 档改动粒度</text>
+      <text x="144" y="22" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">page 整页 · component · patch</text>
+    </g>
+  </g>
+
+  <!-- Right: Focal Blueprint Proof Sheet -->
+  <g id="hero-proof" transform="translate(584 28)">
+    <rect x="0" y="0" width="564" height="352" rx="16" fill="#FFFFFF" stroke="#131620" stroke-width="1.4" data-theme-role="focal-card"/>
+
+    <!-- Blueprint corner calibration ticks -->
+    <line x1="-10" y1="88" x2="0" y2="88" stroke="#676F82" stroke-width="1.4"/>
+    <line x1="-10" y1="144" x2="0" y2="144" stroke="#676F82" stroke-width="1.6"/>
+    <line x1="-10" y1="196" x2="0" y2="196" stroke="#2B4270" stroke-width="1.8"/>
+
+    <!-- Sheet header -->
+    <text x="26" y="35" fill="#2B4270" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="0.2">UI PROMPT 升维对照单 · LEXICON + LINT</text>
+    <rect x="430" y="14" width="108" height="28" rx="14" fill="#EDF1F8"/>
+    <text x="484" y="33" text-anchor="middle" fill="#2B4270" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">框架中立</text>
+    <line x1="0" y1="54" x2="564" y2="54" stroke="#E6E7EC" stroke-width="1"/>
+
+    <!-- Section 01: Colloquial -> Structured Spec -->
+    <text x="26" y="82" fill="#676F82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">01  口语需求  →  可检验界面规格</text>
+
+    <rect x="26" y="96" width="512" height="44" rx="6" fill="#ECEEF2"/>
+    <rect x="26" y="96" width="4" height="44" rx="2" fill="#676F82"/>
+    <text x="44" y="124" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">-</text>
+    <text x="64" y="124" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">“做个高级好看的订单页，左边选右边改”</text>
+
+    <rect x="26" y="148" width="512" height="44" rx="6" fill="#EDF1F8"/>
+    <rect x="26" y="148" width="4" height="44" rx="2" fill="#2B4270"/>
+    <text x="44" y="176" fill="#2B4270" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">+</text>
+    <text x="64" y="176" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">Master-Detail 双栏 · 窄屏抽屉 · 四态与等宽数字</text>
+
+    <line x1="26" y1="212" x2="538" y2="212" stroke="#E6E7EC" stroke-width="1"/>
+
+    <!-- Section 02: Offline Lexicon & Static Lint Readouts -->
+    <text x="26" y="238" fill="#676F82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">02  离线词库与确定性门禁实测</text>
+
+    <text x="26" y="270" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">内置双语索引</text>
+    <text x="538" y="270" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">23 项 UI 术语 · 8 类模板病灶</text>
+
+    <text x="26" y="301" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">静态体检拦截</text>
+    <text x="538" y="301" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">缺失维度 · 空泛词 · 越权技术栈</text>
+
+    <text x="26" y="332" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">标准库回归单测</text>
+    <text x="538" y="332" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">12 / 12 通过 · 0 第三方依赖</text>
+  </g>
+</svg>
